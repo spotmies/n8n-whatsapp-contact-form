@@ -1,0 +1,114 @@
+{
+    "name": "Spotmies site contact form submission ==> WhatsApp message",
+    "nodes": [
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://graph.facebook.com/v19.0/YOUR_PHONE_NUMBER_ID/messages",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer YOUR_ACCESS_TOKEN"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"RECIPIENT_PHONE_NUMBER\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"lead_form_submitted\",\n    \"language\": {\n      \"code\": \"en\"\n    },\n    \"components\": [\n      {\n        \"type\": \"header\",\n        \"parameters\": [\n          {\n            \"type\": \"text\",\n            \"text\": \"New Lead for Spotmies 🔔\"\n          }\n        ]\n      },\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.name }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.phone }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.email }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.message }}\"\n          }\n        ]\n      }\n    ]\n  }\n}\n",
+                "options": {}
+            },
+            "id": "31479e3a-721f-4e74-8039-70177e0b7b05",
+            "name": "WhatsApp message for number 1",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4,
+            "position": [
+                0,
+                0
+            ]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://graph.facebook.com/v19.0/YOUR_PHONE_NUMBER_ID/messages",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer YOUR_ACCESS_TOKEN"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"RECIPIENT_PHONE_NUMBER\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"lead_form_submitted\",\n    \"language\": {\n      \"code\": \"en\"\n    },\n    \"components\": [\n      {\n        \"type\": \"header\",\n        \"parameters\": [\n          {\n            \"type\": \"text\",\n            \"text\": \"New Lead for Spotmies 🔔\"\n          }\n        ]\n      },\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.name }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.phone }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.email }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"text\": \"{{ $json.body.message }}\"\n          }\n        ]\n      }\n    ]\n  }\n}\n",
+                "options": {}
+            },
+            "id": "f2c5b165-480a-45e0-bb0e-90532935df9e",
+            "name": "WhatsApp message for 2nd number",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4,
+            "position": [
+                0,
+                304
+            ]
+        },
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "website-form-spotmies",
+                "options": {}
+            },
+            "id": "a85def12-3f86-41e9-91d2-4f881f873d7a",
+            "name": "Webhook for listening event : when client sends form data",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                -352,
+                128
+            ],
+            "webhookId": "b23e8d66-f6ab-40b3-b6f9-e658b469d61f"
+        }
+    ],
+    "pinData": {},
+    "connections": {
+        "Webhook for listening event : when client sends form data": {
+            "main": [
+                [
+                    {
+                        "node": "WhatsApp message for number 1",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "WhatsApp message for 2nd number",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate",
+        "availableInMCP": false
+    },
+    "versionId": "2f459529-6c18-4bed-8f49-068471d0dfcb",
+    "meta": {
+        "instanceId": "fd2a68a96bf2654117bbdb074f50a764c222300d52fa332e9e532e8df10dc5b6"
+    },
+    "id": "ycoxeS0SlYjM6fah90E0L",
+    "tags": []
+}
